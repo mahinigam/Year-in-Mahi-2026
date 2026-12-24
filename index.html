@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Year in Mahi 2026 · Systems, made legible</title>
+    <meta
+      name="description"
+      content="An interactive look back at 2026 for Mahi Nigam: 44 repositories, IEEE ICCSAI 2026 paper acceptance, real-time fraud & credit systems, and 22 lessons in Applied Game Theory."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div
+      class="yia-shell"
+      id="yiaShell"
+      data-stage-theme="light"
+      data-slide="0"
+      role="application"
+      aria-label="Year in Mahi 2026 interactive story"
+    >
+      <!-- Ambient outer-stage glows synced to active slide -->
+      <div class="yia-glow yia-glow-a" aria-hidden="true"></div>
+      <div class="yia-glow yia-glow-b" aria-hidden="true"></div>
+
+      <!-- Outer Top Chrome -->
+      <header class="yia-chrome">
+        <a
+          class="yia-pill"
+          href="https://github.com/mahinigam"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>github.com/mahinigam</span>
+        </a>
+
+        <div class="yia-chrome-right">
+          <span class="yia-counter" id="slideCounter" aria-live="polite">01 / 09</span>
+          <button
+            class="yia-pill yia-theme-btn"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle light or dark backdrop"
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+            </svg>
+            <span>Backdrop</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 3-Column Stage -->
+      <main class="yia-stage">
+        <div class="yia-nav-col yia-nav-left">
+          <button
+            class="yia-sidenav"
+            id="prevBtn"
+            type="button"
+            aria-label="Previous slide"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M19 12H5m6 6-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Central 9:16 Story Frame -->
+        <section class="yia-story" id="yiaStory" aria-live="polite">
+          <!-- Layered card backdrop -->
+          <div class="yia-bg" aria-hidden="true"></div>
+          <div class="yia-blobs" aria-hidden="true">
+            <i class="yia-blob-1"></i>
+            <i class="yia-blob-2"></i>
+          </div>
+          <div class="yia-dots" aria-hidden="true"></div>
+          <canvas class="yia-particles" id="particlesCanvas" aria-hidden="true"></canvas>
+          <canvas class="yia-confetti" id="confettiCanvas" aria-hidden="true"></canvas>
+
+          <!-- In-Card Progress Bars & Topbar -->
+          <div class="yia-card-chrome">
+            <div class="yia-bars" id="progressBars" role="tablist" aria-label="Story slides"></div>
+            <div class="yia-topbar">
+              <button class="yia-brand" id="brandHomeBtn" type="button" aria-label="Jump to intro slide">
+                <svg class="yia-logo" viewBox="0 0 24 24" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="mLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#3186ff" />
+                      <stop offset="55%" stop-color="#5cc6fc" />
+                      <stop offset="100%" stop-color="#34d399" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M3.5 19L8.2 5l3.8 7.5L15.8 5l4.7 14"
+                    fill="none"
+                    stroke="url(#mLogoGrad)"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>Mahi <strong>2026</strong></span>
+              </button>
+
+              <div class="yia-controls">
+                <button
+                  class="yia-icon-btn"
+                  id="soundToggle"
+                  type="button"
+                  aria-label="Toggle ambient sound"
+                  aria-pressed="false"
+                  title="Sound (M)"
+                >
+                  <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" />
+                    <path d="M22 9l-6 6m0-6l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" />
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9.5 9.5 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </button>
+                <button
+                  class="yia-icon-btn"
+                  id="playToggle"
+                  type="button"
+                  aria-label="Pause auto-advance"
+                  aria-pressed="false"
+                  title="Play / Pause (Space)"
+                >
+                  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
+                    <rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
+                  </svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 5l12 7-12 7V5z" fill="currentColor" />
+                  </svg>
+                </button>
+                <button
+                  class="yia-icon-btn"
+                  id="exploreBtn"
+                  type="button"
+                  aria-label="Explore all highlights"
+                  title="Explore all highlights"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" fill="currentColor" />
+                    <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" fill="currentColor" />
+                    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" fill="currentColor" />
+                    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" fill="currentColor" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Invisible Tap Zones (behind interactive elements) -->
+          <div class="yia-tap yia-tap-prev" id="tapPrev" aria-hidden="true"></div>
+          <div class="yia-tap yia-tap-next" id="tapNext" aria-hidden="true"></div>
+
+          <!-- Slides Mount -->
+          <div class="yia-slides" id="slidesContainer"></div>
+        </section>
+
+        <div class="yia-nav-col yia-nav-right">
+          <button
+            class="yia-sidenav"
+            id="nextBtn"
+            type="button"
+            aria-label="Next slide"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </main>
+
+      <!-- Bottom Hint -->
+      <footer class="yia-hint" aria-hidden="true">
+        Tap or ← → to move · hold to pause · Space · M for sound
+      </footer>
+    </div>
+
+    <!-- Explore All Highlights Modal -->
+    <div
+      class="yia-explore"
+      id="exploreModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="exploreTitle"
+      hidden
+    >
+      <div class="yia-explore-inner">
+        <div class="yia-explore-header">
+          <div>
+            <p class="yia-explore-kicker">ARCHIVE · 2026</p>
+            <h2 id="exploreTitle">All 2026 Highlights</h2>
+          </div>
+          <div class="yia-explore-actions">
+            <div class="yia-filter-row" id="exploreFilters" role="tablist" aria-label="Filter highlights"></div>
+            <button
+              class="yia-close-btn"
+              id="exploreClose"
+              type="button"
+              aria-label="Close highlights archive"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+        <div class="yia-explore-grid" id="exploreGrid"></div>
+      </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div
+      class="yia-lightbox"
+      id="lightboxModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightboxTitle"
+      hidden
+    >
+      <button
+        class="yia-close-btn yia-lightbox-close"
+        id="lightboxClose"
+        type="button"
+        aria-label="Close preview"
+      >
+        ✕
+      </button>
+      <div class="yia-lightbox-card" id="lightboxContent"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
